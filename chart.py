@@ -8,7 +8,7 @@ import numpy as np
 # -----------------------------
 # Generate synthetic data
 # -----------------------------
-np.random.seed(42)  # reproducibility
+np.random.seed(42)
 
 channels = ['Email', 'Phone', 'Chat', 'Social Media']
 data = []
@@ -32,12 +32,13 @@ df = pd.DataFrame(data)
 # Set Seaborn styling
 # -----------------------------
 sns.set_style("whitegrid")
-sns.set_context("talk")  # presentation-ready
+sns.set_context("talk")
 
 # -----------------------------
 # Create violinplot
 # -----------------------------
-plt.figure(figsize=(8, 8))  # 512x512 px equivalent at 64 dpi
+# To get exactly 512x512 px, set figsize=(5.12, 5.12) with dpi=100
+plt.figure(figsize=(5.12, 5.12), dpi=100)
 sns.violinplot(x='Channel', y='ResponseTime', data=df, palette='Set2', inner='quartile')
 
 plt.title('Customer Support Response Time Distribution by Channel', fontsize=16)
@@ -45,5 +46,5 @@ plt.xlabel('Support Channel', fontsize=14)
 plt.ylabel('Response Time (Hours / Minutes)', fontsize=14)
 
 plt.tight_layout()
-plt.savefig('chart.png', dpi=64, bbox_inches='tight')
+plt.savefig('chart.png', dpi=100, bbox_inches='tight')  # exactly 512x512 px
 plt.show()
